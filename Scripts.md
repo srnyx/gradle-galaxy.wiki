@@ -92,11 +92,6 @@ A simple task that will set up a semi-advanced configuration of publishing for M
 
 ### Examples
 ```kts
-group = "xyz.srnyx"
-version = "3.0.1"
-name = "AnnoyingAPI"
-description = "General purpose API with tons of features"
-
 // None of the parameters are required, as they can all be grabbed from the project itself
 setupPublishing()
 
