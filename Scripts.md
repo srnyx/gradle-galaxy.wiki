@@ -61,7 +61,7 @@ setupPublishing(
 
 This sets up basically your entire project for Minecraft (although it'll still work for anything else). If Shadow is installed, it'll run `addBuildShadowTask()`
 
-- `group`: The group ID of your project (example: `xyz.srnyx`)
+- **`group`**: The group ID of your project (example: `xyz.srnyx`)
 - `version`: The current version of your project (example: `1.0.0`)
 - `dependency`: This is mainly meant for the different dependency management methods such as `spigotAPI(...)`, however, any dependency can be used (for `compileOnly`)
 - `javaVersion`: The Java version the project should use, leave default/`null` to not set (use environment version)
@@ -80,7 +80,7 @@ setupMC("xyz.srnyx", "3.0.1", spigotAPI("1.8.8"))
 
 ## `setupAnnoyingAPI(...)`
 
-- `annoyingAPIVersion`: [The version to use for Annoying API](https://annoying-api.srnyx.com/jitpack)
+- **`annoyingAPIVersion`**: [The version to use for Annoying API](https://annoying-api.srnyx.com/jitpack)
 - *The rest of the parameters come from [`setupMC(...)`](#setupmc)*
 
 ### Examples
