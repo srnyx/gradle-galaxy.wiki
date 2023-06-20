@@ -5,6 +5,7 @@ Oh boy, there are TONS of scripts to make setting up your projects 10x easier! M
 - `hasJavaPlugin()`: This will simply return whether or not the Java plugin (`java`) is applied, mainly used internally
 - `hasShadowPlugin()`: This does the same as `hasJavaPlugin()` except with the Shadow plugin (`com.github.johnrengelman.shadow`)
 - `getJavaExtension()`: Also used internally, this returns the `java` extension for the Java plugin
+- `getDefaultReplacements()`: This will return a map of default replacements used for `addReplacementsTask(...)`
 
 # Setters
 
