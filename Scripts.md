@@ -21,6 +21,57 @@ Oh boy, there are TONS of scripts to make setting up your projects 10x easier! M
 
 # Setups
 
+## `setupJava(...)`
+
+This sets up basically your entire project. If Shadow is installed, it'll run `addBuildShadowTask()`
+
+- `group`: The group ID of your project (example: `xyz.srnyx`)
+- `version`: The current version of your project (example: `1.0.0`)
+- `javaVersion`: The Java version the project should use, leave default/`null` to not set (use environment version)
+- `replacements`: The replacement properties that will be expanded onto YML resource files
+- `textEncoding`: The text encoding to use when compiling, defaults to UTF-8
+- `archiveClassifier`: Sets the archive classifier if the Shadow plugin is applied
+
+### Examples
+```kts
+// None of the parameters are required, but it may not end up how you want...
+setupJava()
+
+// It's highly recommended to have something like this:
+setupJava("xyz.srnyx", "3.0.1")
+```
+
+## `setupMC(...)`
+
+This sets up basically your entire project for Minecraft (although it'll still work for anything else). If Shadow is installed, it'll run `addBuildShadowTask()`
+
+- `dependency`: This is mainly meant for the different dependency management methods such as `spigotAPI(...)`, however, any dependency can be used (for `compileOnly`)
+- `replacements`: The replacement properties that will be expanded onto YML resource files
+- *The rest of the parameters come from [`setupJava(...)`](#setupjava)*
+
+### Examples
+```kts
+// None of the parameters are required, but it may not end up how you want...
+setupMC()
+
+// It's highly recommended to have something like this:
+setupMC("xyz.srnyx", "3.0.1", spigotAPI("1.8.8"))
+```
+
+## `setupAnnoyingAPI(...)`
+
+- **`annoyingAPIVersion`**: [The version to use for Annoying API](https://annoying-api.srnyx.com/jitpack)
+- *The rest of the parameters come from [`setupMC(...)`](#setupmc)*
+
+### Examples
+```kts
+// This does have a required parameter, annoyingAPIVersion, but it's the only one
+setupAnnoyingAPI("3.0.1")
+
+// But, once again, it's highly recommended to include more:
+setupAnnoyingAPI("3.0.1", "xyz.srnyx", "2.0.0", spigotAPI("1.19.2"))
+```
+
 ## `setupPublishing(...)`
 
 A simple task that will set up a semi-advanced configuration of publishing for Maven. It'll apply the `maven-publish` plugin, create a new `MavenPublication` using the specified parameters, and configure it further with the provided configuration
@@ -55,39 +106,4 @@ setupPublishing(
     url = "https://annoying-api.srnyx.com",
     licenses = listOf(LicenseData.MIT),
     developers = listOf(DeveloperData.srnyx))
-```
-
-## `setupMC(...)`
-
-This sets up basically your entire project for Minecraft (although it'll still work for anything else). If Shadow is installed, it'll run `addBuildShadowTask()`
-
-- **`group`**: The group ID of your project (example: `xyz.srnyx`)
-- `version`: The current version of your project (example: `1.0.0`)
-- `dependency`: This is mainly meant for the different dependency management methods such as `spigotAPI(...)`, however, any dependency can be used (for `compileOnly`)
-- `javaVersion`: The Java version the project should use, leave default/`null` to not set (use environment version)
-- `replacements`: The replacement properties that will be expanded onto YML resource files
-- `textEncoding`: The text encoding to use when compiling, defaults to UTF-8
-- `archiveClassifier`: Sets the archive classifier if the Shadow plugin is applied
-
-### Examples
-```kts
-// group is the only required parameter
-setupMC("xyz.srnyx")
-
-// But it's highly recommended to have something like this:
-setupMC("xyz.srnyx", "3.0.1", spigotAPI("1.8.8"))
-```
-
-## `setupAnnoyingAPI(...)`
-
-- **`annoyingAPIVersion`**: [The version to use for Annoying API](https://annoying-api.srnyx.com/jitpack)
-- *The rest of the parameters come from [`setupMC(...)`](#setupmc)*
-
-### Examples
-```kts
-// Once again, group is required, but so is annoyingAPIVersion
-setupAnnoyingAPI("3.0.1", "xyz.srnyx")
-
-// Also, once again, it's recommended to include more:
-setupAnnoyingAPI("3.0.1", "xyz.srnyx", "2.0.0", spigotAPI("1.19.2"))
 ```
