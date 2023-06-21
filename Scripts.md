@@ -57,7 +57,7 @@ This sets up basically your entire project for Minecraft (although it'll still w
 setupMC()
 
 // It's highly recommended to have something like this:
-setupMC("xyz.srnyx", "3.0.1", spigotAPI("1.8.8"))
+setupMC("xyz.srnyx", "3.0.1", dependency = spigotAPI("1.8.8"))
 ```
 
 ## `setupAnnoyingAPI(...)`
@@ -71,7 +71,7 @@ setupMC("xyz.srnyx", "3.0.1", spigotAPI("1.8.8"))
 setupAnnoyingAPI("3.0.1")
 
 // But, once again, it's highly recommended to include more:
-setupAnnoyingAPI("3.0.1", "xyz.srnyx", "2.0.0", spigotAPI("1.19.2"))
+setupAnnoyingAPI("3.0.1", "xyz.srnyx", "2.0.0", dependency = spigotAPI("1.19.2"))
 ```
 
 ## `setupPublishing(...)`
