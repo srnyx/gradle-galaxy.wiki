@@ -28,6 +28,7 @@ This sets up basically your entire project. If Shadow is installed, it'll run `a
 
 - `group`: The group ID of your project (example: `xyz.srnyx`)
 - `version`: The current version of your project (example: `1.0.0`)
+- `description`: A short description of the project
 - `javaVersion`: The Java version the project should use, leave default/`null` to not set (use environment version)
 - `replacements`: The replacement properties that will be expanded onto YML resource files
 - `textEncoding`: The text encoding to use when compiling, defaults to UTF-8
