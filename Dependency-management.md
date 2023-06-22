@@ -25,7 +25,7 @@ dependencies {
     // This is the same as above, except instead of relocating de.tr7zw, it'll relocate de.tr7zw.changeme.nbtapi to {project.group}.{project.name}.libs.nbtapi
     implementationRelocate(project, "de.tr7zw:nbt-api:2.11.3", "de.tr7zw.changeme.nbtapi")
 
-   // The same as above, except it will relocate xyz.srnyx.annoyingapi to libs.annoyingapi instead of calculating from & to itself
-   implementationRelocate(project, "xyz.srnyx:annoying-api:3.0.1", "xyz.srnyx.annoyingapi", "libs.annoyingapi")
+    // The same as above, except it will relocate xyz.srnyx.annoyingapi to libs.annoyingapi instead of calculating from & to itself
+    implementationRelocate(project, "xyz.srnyx:annoying-api:3.0.1", "xyz.srnyx.annoyingapi", "libs.annoyingapi")
 }
 ```
