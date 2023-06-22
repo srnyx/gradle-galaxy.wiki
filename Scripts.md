@@ -30,13 +30,12 @@ Oh boy, there are TONS of scripts to make setting up your projects 10x easier! M
 
 This sets up basically your entire project. If Shadow is installed, it'll run `addBuildShadowTask()`
 
-- `group`: The group ID of your project (example: `xyz.srnyx`)
-- `version`: The current version of your project (example: `1.0.0`)
-- `description`: A short description of the project
-- `javaVersion`: The Java version the project should use, leave default/`null` to not set (use environment version)
-- `replacements`: The replacement properties that will be expanded onto YML resource files
-- `textEncoding`: The text encoding to use when compiling, defaults to UTF-8
-- `archiveClassifier`: Sets the archive classifier if the Shadow plugin is applied
+- `group: String = project.group.toString()`: The group ID of your project (example: `xyz.srnyx`)
+- `version: String = project.version.toString()`: The current version of your project (example: `1.0.0`)
+- `description: String? = project.description`: A short description of the project
+- `javaVersion: JavaVersion? = null`: The Java version the project should use, leave default/`null` to not set (use environment version)
+- `textEncoding: String? = "UTF-8"`: The text encoding to use when compiling, defaults to UTF-8
+- `archiveClassifier: String? = ""`: Sets the archive classifier if the Shadow plugin is applied
 
 ### Examples
 ```kts
@@ -51,8 +50,7 @@ setupJava("xyz.srnyx", "3.0.1")
 
 This sets up basically your entire project for Minecraft (although it'll still work for anything else). If Shadow is installed, it'll run `addBuildShadowTask()`
 
-- `dependency`: This is mainly meant for the different dependency management methods such as `spigotAPI(...)`, however, any dependency can be used (for `compileOnly`)
-- `replacements`: The replacement properties that will be expanded onto YML resource files
+- `replacements: Map<String, String>? = getSentinelReplacements()`: The replacement properties that will be expanded onto YML resource files
 - *The rest of the parameters come from [`setupJava(...)`](#setupjava)*
 
 ### Examples
@@ -66,7 +64,9 @@ setupMC("xyz.srnyx", "3.0.1", dependency = spigotAPI("1.8.8"))
 
 ## `setupAnnoyingAPI(...)`
 
-- **`annoyingAPIVersion`**: [The version to use for Annoying API](https://annoying-api.srnyx.com/jitpack)
+- **`annoyingAPIVersion: String`**: [The version to use for Annoying API](https://annoying-api.srnyx.com/jitpack)
+- `configuration: String = "implementation"`: The type of dependency configuration Annoying API should use
+- `configurationAction: Action<ExternalModuleDependency> = Action {}`: The extra configuration that should be applied to Annoying API's dependency
 - *The rest of the parameters come from [`setupMC(...)`](#setupmc)*
 
 ### Examples
@@ -75,7 +75,7 @@ setupMC("xyz.srnyx", "3.0.1", dependency = spigotAPI("1.8.8"))
 setupAnnoyingAPI("3.0.1")
 
 // But, once again, it's highly recommended to include more:
-setupAnnoyingAPI("3.0.1", "xyz.srnyx", "2.0.0", dependency = spigotAPI("1.19.2"))
+setupAnnoyingAPI("3.0.1", "xyz.srnyx", "2.0.0")
 ```
 
 ## `setupPublishing(...)`
