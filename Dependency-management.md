@@ -5,13 +5,16 @@ Similar to repository management, there are a few built-in dependencies you can 
 Using the built-in dependencies is a bit confusing at first, but it'll make more sense the more you use it, here are some examples:
 
 ```kts
-dependencies {
-    // This will add Spigot-API to compile-required dependencies. It will also add all of the necessary repositories and Java version needed for the provided version. project is required as it's used to calculate the repositories and Java version
-    compileOnly(spigotAPI(project, "1.8.8"))
+// This will add Spigot-API to compile-required dependencies. It will also add all of the necessary repositories and Java version needed for the provided version. project is required as it's used to calculate the repositories and Java version
+spigotAPI("1.8.8")
 
-    // You can use any sort of dependency configuration desired
-    implementation(spigotNMS(project, "1.19.2"))
+// You can use any sort of dependency configuration desired and even add a configuration for it
+spigotNMS("1.19.2", "implementation") {
+    exclude("org.bukkit")
 }
+
+// For Annoying API, it will automatically exclude org.bstats:bstats-bukkit and de.tr7zw:item-nbt-api (as well as any other implemented dependencies from Annoying API) to prevent a weird duplication thing. Annoying API will also default to implementation configuration, instead of compileOnly
+annoyingAPI("3.0.1")
 ```
 
 Making use of the custom implementation methods is also a bit strange at first, here are some examples of that:
