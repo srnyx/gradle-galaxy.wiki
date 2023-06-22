@@ -2,7 +2,7 @@ Oh boy, there are TONS of scripts to make setting up your projects 10x easier! M
 
 # Misc
 
-- `relocate(from: String, to: String = "${project.group}.${project.name.lowercase().filter { char -> char.isLetterOrDigit() || char in "._" }}.libs.${from.split(".").last()}"`: This relocates the specified package to the new package when using the Shadow plugin. `to` defaults to the project's group + the project's name (lowercase and without any invalid characters) + libs + `from`'s last package
+- `relocate(from: String, to: String = ...`: This relocates the specified package to the new package when using the Shadow plugin. `to` defaults to the project's group + the project's name (lowercase and without any invalid characters) + libs + `from`'s last package
 
 # Getters
 
