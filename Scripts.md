@@ -21,7 +21,7 @@ Oh boy, there are TONS of scripts to make setting up your projects 10x easier! M
 
 - `addBuildShadowTask()`: This makes the `build` tasks depend on the `shadowJar` task, so that when you run `gradle build`, it uses Shadow
 - `addJavadocSourcesJars(javadocClassifier: String? = null, sourcesClassifier: String? = null)`: Includes the Javadoc and sources JAR file when building, allowing their classifiers to be configured (`-javadoc` and `-sources` by default)
-- `addReplacementsTask(replacements: Map<String, () -> String> = mapOf("name" to name::toString, "version" to version::toString)`: This is super useful for Spigot plugins for their `plugin.yml`. This will replace all instances of `${property}` with the provided property in all YML resources. The default properties are name and version, but are configurable
+- `addReplacementsTask(replacementFiles: Set<String> = setOf("plugin.yml"), replacements: Map<String, () -> String> = mapOf("name" to name::toString, "version" to version::toString)`: This is super useful for Spigot plugins for their `plugin.yml`. This will replace all instances of `${property}` with the provided property in all of the desired files (default just `plugin.yml`). The default properties are name and version, but are configurable
 - `addCompilerArgs(vararg args: String)`: Adds the specified arguments to java compilation, useful for some JDA (Java Discord API) libraries
 
 # Setups
@@ -50,6 +50,7 @@ setupJava("xyz.srnyx", "3.0.1")
 
 This sets up basically your entire project for Minecraft (although it'll still work for anything else). If Shadow is installed, it'll run `addBuildShadowTask()`
 
+- `replacementFiles: Set<String>? = setOf("plugin.yml")`: The files that will have replacements processed in them
 - `replacements: Map<String, String>? = getSentinelReplacements()`: The replacement properties that will be expanded onto YML resource files
 - *The rest of the parameters come from [`setupJava(...)`](#setupjava)*
 
