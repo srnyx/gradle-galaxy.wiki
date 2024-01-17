@@ -60,7 +60,7 @@ This sets up basically your entire project for Minecraft (although it'll still w
 setupMC()
 
 // It's highly recommended to have something like this:
-setupMC("xyz.srnyx", "3.0.1", dependency = spigotAPI("1.8.8"))
+setupMC("xyz.srnyx", "3.0.1")
 ```
 
 ## `setupAnnoyingAPI(...)`
@@ -102,7 +102,7 @@ A simple task that will set up a semi-advanced configuration of publishing for M
 // None of the parameters are required, as they can all be grabbed from the project itself
 setupPublishing()
 
-// Just a few extra parameters to add more details (don't use DeveloperData.srnyx)
+// Just a few extra parameters to add more details (don't use `DeveloperData.srnyx`)
 setupPublishing(
     artifactId = "annoying-api",
     url = "https://annoying-api.srnyx.com",
