@@ -6,7 +6,8 @@
 - **[[Repository management]]**
   - [[Usage|Repository management#usage]]
 - **[[Dependency management]]**
-  - [[Usage|Dependency management#usage]]
+  - [[Dependencies|Dependency management#dependencies]]
+  - [[Helpers|Dependency management#helpers]]
 - **[[Scripts]]**
   - [[Getters|Scripts#getters]]
   - [[Setters|Scripts#setters]]
