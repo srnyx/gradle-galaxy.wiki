@@ -2,14 +2,17 @@ Oh boy, there are TONS of scripts to make setting up your projects 10x easier! M
 
 # Misc
 
-- `relocate(from: String, to: String = ...`: This relocates the specified package to the new package when using the Shadow plugin. `to` defaults to the project's group + the project's name (lowercase and without any invalid characters) + libs + `from`'s last package
+- `makePackageSafe(path: String)`: Simple function that makes the given package path a valid one (e.g. safe to use for relocations or other stuff)
+- `Project.relocate(from: String, to: String = ...)`: This relocates the specified package to the new package when using the Shadow plugin. `to` defaults to the project's group + the project's name (lowercase and without any invalid characters) + libs + `from`'s last package
 
 # Getters
 
-- `hasJavaPlugin()`: This will simply return whether or not the Java plugin (`java`) is applied, mainly used internally
-- `hasShadowPlugin()`: This does the same as `hasJavaPlugin()` except with the Shadow plugin (`com.github.johnrengelman.shadow`)
-- `getJavaExtension()`: Also used internally, this returns the `java` extension for the Java plugin
-- `getDefaultReplacements()`: This will return a map of default replacements used for `addReplacementsTask(...)`
+- `Project.hasJavaPlugin()`: This will simply return whether or not the Java plugin (`java`) is applied, mainly used internally
+- `Project.hasShadowPlugin()`: This does the same as `hasJavaPlugin()` except with the Shadow plugin (`com.github.johnrengelman.shadow`)
+- `Project.getJavaExtension()`: Also used internally, this returns the `java` extension for the Java plugin
+- `Project.getPackage()`: Returns the main package of the project (`$group.${makePackageSafe(name)}`). Primarily used for Minecraft plugins.
+- `getSentintelReplacements()`: Returns a map telling `addReplacementsTask(...)` to use the `getDefaultReplacements()`
+- `Project.getDefaultReplacements()`: This will return a map of default replacements used for `addReplacementsTask(...)`
 
 # Setters
 
@@ -19,14 +22,14 @@ Oh boy, there are TONS of scripts to make setting up your projects 10x easier! M
 
 # Adders
 
-- `addBuildShadowTask()`: This makes the `build` tasks depend on the `shadowJar` task, so that when you run `gradle build`, it uses Shadow
-- `addJavadocSourcesJars(javadocClassifier: String? = null, sourcesClassifier: String? = null)`: Includes the Javadoc and sources JAR file when building, allowing their classifiers to be configured (`-javadoc` and `-sources` by default)
-- `addReplacementsTask(replacementFiles: Set<String> = setOf("plugin.yml"), replacements: Map<String, () -> String> = mapOf("name" to name::toString, "version" to version::toString)`: This is super useful for Spigot plugins for their `plugin.yml`. This will replace all instances of `${property}` with the provided property in all of the desired files (default just `plugin.yml`). The default properties are name and version, but are configurable
-- `addCompilerArgs(vararg args: String)`: Adds the specified arguments to java compilation, useful for some JDA (Java Discord API) libraries
+- `Project.addBuildShadowTask()`: This makes the `build` tasks depend on the `shadowJar` task, so that when you run `gradle build`, it uses Shadow
+- `Project.addJavadocSourcesJars(javadocClassifier: String? = null, sourcesClassifier: String? = null)`: Includes the Javadoc and sources JAR file when building, allowing their classifiers to be configured (`-javadoc` and `-sources` by default)
+- `Project.addReplacementsTask(replacementFiles: Set<String> = setOf("plugin.yml"), replacements: Map<String, () -> String> = getDefaultReplacements()`: This is super useful for Spigot plugins for their `plugin.yml`. This will replace all instances of `${property}` with the provided property in all of the desired files (default just `plugin.yml`).
+- `Project.addCompilerArgs(vararg args: String)`: Adds the specified arguments to java compilation, useful for some JDA (Java Discord API) libraries
 
 # Setups
 
-## `setupJava(...)`
+## `Project.setupJava(...)`
 
 This sets up basically your entire project. If Shadow is installed, it'll run `addBuildShadowTask()`
 
@@ -46,13 +49,13 @@ setupJava()
 setupJava("xyz.srnyx", "3.0.1")
 ```
 
-## `setupMC(...)`
+## `Project.setupMC(...)`
 
 This sets up basically your entire project for Minecraft (although it'll still work for anything else). If Shadow is installed, it'll run `addBuildShadowTask()`
 
 - `replacementFiles: Set<String>? = setOf("plugin.yml")`: The files that will have replacements processed in them
 - `replacements: Map<String, String>? = getSentinelReplacements()`: The replacement properties that will be expanded onto YML resource files
-- *The rest of the parameters come from [`setupJava(...)`](#setupjava)*
+- *The rest of the parameters come from [`Project.setupJava(...)`](#project-setupjava)*
 
 ### Examples
 ```kts
@@ -63,12 +66,12 @@ setupMC()
 setupMC("xyz.srnyx", "3.0.1")
 ```
 
-## `setupAnnoyingAPI(...)`
+## `Project.setupAnnoyingAPI(...)`
 
 - **`annoyingAPIVersion: String`**: [The version to use for Annoying API](https://annoying-api.srnyx.com/jitpack)
 - `configuration: String = "implementation"`: The type of dependency configuration Annoying API should use
 - `configurationAction: Action<ExternalModuleDependency> = Action {}`: The extra configuration that should be applied to Annoying API's dependency
-- *The rest of the parameters come from [`setupMC(...)`](#setupmc)*
+- *The rest of the parameters come from [`Project.setupMC(...)`](#project-setupmc)*
 
 ### Examples
 ```kts
@@ -79,23 +82,23 @@ setupAnnoyingAPI("3.0.1")
 setupAnnoyingAPI("3.0.1", "xyz.srnyx", "2.0.0")
 ```
 
-## `setupPublishing(...)`
+## `Project.setupPublishing(...)`
 
 A simple task that will set up a semi-advanced configuration of publishing for Maven. It'll apply the `maven-publish` plugin, create a new `MavenPublication` using the specified parameters, and configure it further with the provided configuration
 
-- `groupId`: The groups ID to use when publishing
-- `artifactId`: The ID the artifact should use
-- `version`: The version being published
-- `withJavadocsSourcesJars`: Whether `addJavadocSourcesJars()` should be called or not
-- `component`: The `SoftwareComponent` to load from
-- `artifacts`: The artifacts that should be published
-- `name`: The name of the project
-- `description`: The description of the project
-- `url`: The URL that leads to the homepage/documentation of the project
-- `licenses`: The licenses of the project
-- `developers`: Developers & contributors that worked on the project
-- `scm`: Source Control Management (SCM) information to be included
-- `configuration`: Any other configuration information to be applied (after everything else is set)
+- `groupId: String? = null`: The groups ID to use when publishing
+- `artifactId: String? = null`: The ID the artifact should use
+- `version: String? = null`: The version being published
+- `withJavadocsSourcesJars: Boolean = true`: Whether `addJavadocSourcesJars()` should be called or not
+- `component: SoftwareComponent? = components["java"]`: The `SoftwareComponent` to load from
+- `artifacts: Collection<Any> = emptyList()`: The artifacts that should be published
+- `name: String? = project.name`: The name of the project
+- `description: String? = project.description`: The description of the project
+- `url: String? = null`: The URL that leads to the homepage/documentation of the project
+- `licenses: List<LicenseData> = emptyList()`: The licenses of the project
+- `developers: List<DeveloperData> = emptyList()`: Developers & contributors that worked on the project
+- `scm: ScmData?= null`: Source Control Management (SCM) information to be included
+- `configuration: MavenPublication.() -> Unit = {}`: Any other configuration information to be applied (after everything else is set)
 
 ### Examples
 ```kts
