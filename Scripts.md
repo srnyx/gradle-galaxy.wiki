@@ -11,7 +11,6 @@ Oh boy, there are TONS of scripts to make setting up your projects 10x easier! M
 - `Project.hasShadowPlugin()`: This does the same as `hasJavaPlugin()` except with the Shadow plugin (`com.github.johnrengelman.shadow`)
 - `Project.getJavaExtension()`: Also used internally, this returns the `java` extension for the Java plugin
 - `Project.getPackage()`: Returns the main package of the project (`$group.${makePackageSafe(name)}`). Primarily used for Minecraft plugins.
-- `getSentintelReplacements()`: Returns a map telling `addReplacementsTask(...)` to use the `getDefaultReplacements()`
 - `Project.getDefaultReplacements()`: This will return a map of default replacements used for `addReplacementsTask(...)`
 
 # Setters
