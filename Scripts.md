@@ -1,3 +1,6 @@
+> [!WARNING]
+> This page is signficantly outdated as of **2.0.0**! A lot of the basic scripts are the same, but the Projects are basically all different now.
+
 Oh boy, there are TONS of scripts to make setting up your projects 10x easier! Most of them are geared towards Minecraft, but more will be added in the future.
 
 # Misc
